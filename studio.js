@@ -65,7 +65,7 @@ $('header').addEventListener('focusout', e => {
 });
 
 // Hero: jeda antarvideo dalam milidetik (1000 = 1 detik).
-const slideDelay = 6000;
+const slideDelay = 5000;
 const hero = $('.hero');
 const strip = $('.slides');
 const scenes = all('.slides video.scene');
