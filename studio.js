@@ -330,7 +330,7 @@ all('[data-film]').forEach(button => button.addEventListener('click', () => {
   $('#film-label').textContent = selected.label;
   $('#film-description').textContent = selected.description;
   video.poster = 'assets/' + (key === 'showreel' ? 'sirocco' : key) + '.webp';
-  video.src = 'assets/' + key + '.mp4';
+  video.src = button.dataset.video || 'assets/' + key + '.mp4';
   player.showModal();
   video.play().catch(error => {
     if (error.name !== 'AbortError') $('#film-description').textContent = 'Use the video controls to start playback.';
