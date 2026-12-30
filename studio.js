@@ -325,11 +325,15 @@ const video = $('#player video');
 let selected;
 all('[data-film]').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.film;
-  selected = films[key];
+  selected = films[key] ?? {
+    title: button.querySelector('.caption')?.textContent.trim() || key,
+    label: button.querySelector('.category')?.textContent.trim() || '',
+    description: ''
+  };
   $('#film-title').textContent = selected.title;
   $('#film-label').textContent = selected.label;
   $('#film-description').textContent = selected.description;
-  video.poster = 'assets/' + (key === 'showreel' ? 'sirocco' : key) + '.webp';
+  video.poster = button.querySelector('.still img')?.src || 'assets/sirocco.webp';
   video.src = button.dataset.video || 'assets/' + key + '.mp4';
   player.showModal();
   video.play().catch(error => {
